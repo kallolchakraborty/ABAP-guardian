@@ -8,7 +8,7 @@
 
 **ABAP Guardian** provides an enterprise-ready, automated, and deterministic methodology for reviewing SAP ABAP source code and powering agentic coding workflows. Designed for high-stakes production environments, this skill enforces SAP's Clean ABAP style guides, modern syntax paradigms (ABAP 7.4+, RAP, CDS), performance benchmarks, and strict security standards.
 
-It equips AI agents with a rigid **4-Step Quality Gate Workflow** and a native **10-Suite Evaluation Harness** modeled after Anthropic and ISO/IEC 25010 software quality benchmarks.
+It equips AI agents with a rigid **4-Step Quality Gate Workflow** and a native **10-Suite Evaluation Harness** modeled after ISO/IEC 25010 software quality benchmarks.
 
 ---
 

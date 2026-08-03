@@ -1,10 +1,16 @@
 # ABAP Guardian — Enterprise Code Review & Clean ABAP Skill
 
-> **Enterprise-grade ABAP code review methodology, ATC quality gates, Clean ABAP compliance, and automated 10-suite evaluation harness.**
+<div align="center">
+  <p><strong>Enterprise-grade ABAP code review methodology, ATC quality gates, Clean ABAP compliance, and automated 10-suite evaluation harness.</strong></p>
 
----
+  <p>
+    <a href="https://github.com/kallolchakraborty/ABAP-guardian/actions"><img src="https://img.shields.io/github/actions/workflow/status/kallolchakraborty/ABAP-guardian/quality-checks.yml?branch=main" alt="Quality Checks"></a>
+    <a href="https://github.com/kallolchakraborty/ABAP-guardian/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+    <a href="https://github.com/kallolchakraborty/ABAP-guardian"><img src="https://img.shields.io/badge/platform-sap--abap-blue" alt="Platform"></a>
+  </p>
+</div>
 
-## 📌 Overview
+## Overview
 
 **ABAP Guardian** provides an enterprise-ready, automated, and deterministic methodology for reviewing SAP ABAP source code and powering agentic coding workflows. Designed for high-stakes production environments, this skill enforces SAP's Clean ABAP style guides, modern syntax paradigms (ABAP 7.4+, RAP, CDS), performance benchmarks, and strict security standards.
 
@@ -20,28 +26,6 @@ It equips AI agents with a rigid **4-Step Quality Gate Workflow** and a native *
 - 🏗️ **Modern SAP Frameworks**: Built-in support for Core Data Services (CDS Views/Entities) and RESTful Application Programming (RAP) Behavior Implementations.
 - 🧪 **Testing & Testability**: Mandates ABAP Unit (`FOR TESTING`) coverage, interface mocking via `cl_abap_testdouble`, Test Seams (`TEST-SEAM`), and OpenSQL test environments (`cl_osql_test_environment`).
 - 📊 **Automated 10-Suite Evaluation**: Includes an embedded Python testing suite (`scripts/run_evals.py`) to validate trigger recall, anti-vagueness, reference integrity, domain coverage, and context budget efficiency.
-
----
-
-## 📁 Repository & Skill Structure
-
-```text
-ABAP Code Review Skill/
-├── .agents/
-│   └── skills/
-│       └── abap-code-review/
-│           ├── SKILL.md                          # Core agent instruction orchestrator & YAML metadata
-│           ├── references/
-│           │   ├── clean-abap-and-architecture.md# OO principles, Dependency Injection, RAP, CDS, and layer separation
-│           │   ├── modern-syntax-and-performance.md# OpenSQL optimization, constructor expressions, table expressions
-│           │   └── security-and-testing.md       # Authority checks, DCL, dynamic SQL safety, cl_abap_testdouble
-│           ├── examples/
-│           │   └── enterprise-refactoring.md     # Bad vs. Good refactoring code pairs (SQL injection, Authority checks, Subroutines)
-│           └── scripts/
-│               ├── validate_skill.py             # Structure, frontmatter, & reference link validator
-│               └── run_evals.py                  # Industry-grade 10-suite evaluation harness
-└── README.md                                     # Main documentation (this file)
-```
 
 ---
 
@@ -140,6 +124,27 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 
 > **Final Evaluation Score**: `24/24` — **ALL 24 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 1.73 ms)*
 
+---
+
+## 📁 Repository Structure
+
+```text
+ABAP Code Review Skill/
+├── .agents/
+│   └── skills/
+│       └── abap-code-review/
+│           ├── SKILL.md                          # Core agent instruction orchestrator & YAML metadata
+│           ├── references/
+│           │   ├── clean-abap-and-architecture.md# OO principles, Dependency Injection, RAP, CDS, and layer separation
+│           │   ├── modern-syntax-and-performance.md# OpenSQL optimization, constructor expressions, table expressions
+│           │   └── security-and-testing.md       # Authority checks, DCL, dynamic SQL safety, cl_abap_testdouble
+│           ├── examples/
+│           │   └── enterprise-refactoring.md     # Bad vs. Good refactoring code pairs (SQL injection, Authority checks, Subroutines)
+│           └── scripts/
+│               ├── validate_skill.py             # Structure, frontmatter, & reference link validator
+│               └── run_evals.py                  # Industry-grade 10-suite evaluation harness
+└── README.md                                     # Main documentation (this file)
+```
 
 ---
 
@@ -155,8 +160,13 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 
 ---
 
-## 📄 License & Author
+## Contributing
 
-**Author**: Kallol Chakraborty
+Contributions welcome. Please ensure that all modifications pass the rigorous `run_evals.py` harness prior to submitting any pull requests.
 
-Licensed under the MIT License.
+- Report issues or suggest features via GitHub Issues.
+- Submit updates to the evaluation matrices if new Clean ABAP standards are published by SAP.
+
+---
+
+**Maintained by**: Kallol Chakraborty · **Repository**: [github.com/kallolchakraborty/ABAP-guardian](https://github.com/kallolchakraborty/ABAP-guardian)

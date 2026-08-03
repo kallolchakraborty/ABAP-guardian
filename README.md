@@ -124,19 +124,19 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 | ✅ PASS | Suite 3 | 3.2 Completion criteria for all 4 steps | `Found 4 gates` |
 | ✅ PASS | Suite 3 | 3.3 Output severity levels defined ([CRITICAL], [WARNING], [OPTIMIZATION]) | `All 3 severities exist` |
 | ✅ PASS | Suite 3 | 3.4 Mandatory Markdown Report Table schema specified | `Table columns present` |
-| ✅ PASS | Suite 4 | 4.1 All 12 Enterprise ABAP concepts covered | `Covered all 12 concepts` |
+| ✅ PASS | Suite 4 | 4.1 All 15 Enterprise ABAP concepts covered | `Covered all 15 concepts` |
 | ✅ PASS | Suite 5 | 5.1 Anti-Vagueness (Zero weak/hedging words) | `Strictly imperative` |
 | ✅ PASS | Suite 5 | 5.2 High-assertiveness mandatory language used | `['must', 'mandatory', 'always']` |
 | ✅ PASS | Suite 6 | 6.1 All referenced MD files exist | `All 3 links valid` |
 | ✅ PASS | Suite 6 | 6.2 Reference files non-trivial (>200 chars) | `All reference files rich` |
 | ✅ PASS | Suite 7 | 7.1 Refactoring examples directory present | `Files found: 1` |
-| ✅ PASS | Suite 7 | 7.2 Balanced [BAD] vs [GOOD] contrast pairs (≥5 pairs) | `5 [BAD], 5 [GOOD]` |
+| ✅ PASS | Suite 7 | 7.2 Balanced [BAD] vs [GOOD] contrast pairs (≥5 pairs) | `7 [BAD], 7 [GOOD]` |
 | ✅ PASS | Suite 7 | 7.3 Authentic ABAP syntax tokens present in code blocks | `Syntax validated` |
 | ✅ PASS | Suite 8 | 8.1 Zero duplicate instructions in SKILL.md | `Clean instruction graph` |
 | ✅ PASS | Suite 9 | 9.1 Low cognitive load (No paragraphs >80 words) | `Long paragraphs: 0` |
 | ✅ PASS | Suite 9 | 9.2 Structured list formatting for scannability | `Found 20 bullet items` |
-| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<1,500 tokens) | `Tokens: ~1133` |
-| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~2093` |
+| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<1,500 tokens) | `Tokens: ~1153` |
+| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~2569` |
 
 > **Final Evaluation Score**: `24/24` — **ALL 24 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 1.73 ms)*
 

@@ -122,3 +122,60 @@ METHOD calculate_discount.
                      ELSE iv_price ).
 ENDMETHOD.
 ```
+
+## 6. Legacy Control Break (`AT NEW`) to Modern GROUP BY (Modern Syntax)
+
+**[BAD] - Legacy Subroutine with Control Break AT NEW**
+```abap
+" Obsolete control break processing relying on table sorting and work area alignment
+SORT lt_orders BY customer_id.
+LOOP AT lt_orders INTO ls_order.
+  AT NEW customer_id.
+    CLEAR gv_customer_total.
+  ENDAT.
+  gv_customer_total += ls_order-amount.
+ENDLOOP.
+```
+
+**[GOOD] - Modern Expression-Based GROUP BY Processing**
+```abap
+" Clean, modern group loop without global variables or side effects
+LOOP AT lt_orders INTO DATA(ls_order)
+  GROUP BY ( customer_id = ls_order-customer_id ) INTO DATA(group_key).
+  
+  DATA(lv_total) = REDUCE mseg-dmbtr( 
+    INIT s = 0 
+    FOR member IN GROUP group_key 
+    NEXT s = s + member-amount ).
+ENDLOOP.
+```
+
+## 7. Classic CDS View to Modern CDS View Entity (7.55+ / ABAP Cloud)
+
+**[BAD] - Classic DEFINE VIEW (Generates Obsolete DB View)**
+```sql
+@AbapCatalog.sqlViewName: 'ZV_FLIGHT_OLD'
+@AbapCatalog.compiler.CompareFilter: true
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Legacy CDS View'
+define view ZI_Flight_Legacy
+  as select from sflight
+{
+  key carrid,
+  key connid,
+      price
+}
+```
+
+**[GOOD] - Modern DEFINE VIEW ENTITY (ABAP Cloud Ready)**
+```sql
+@AccessControl.authorizationCheck: #CHECK
+@EndUserText.label: 'Modern CDS View Entity'
+define view entity ZI_Flight_Modern
+  as select from sflight
+{
+  key carrid,
+  key connid,
+      price
+}
+```

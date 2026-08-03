@@ -6,7 +6,6 @@ ABAP Guardian — Enterprise Code Review & Clean ABAP Skill
 ============================================================
 
 30+ Assertions across 10 Industry-Grade Evaluation Suites.
-Based on Anthropic Skill Evaluation Standards.
 
 Author: Kallol Chakraborty
 """

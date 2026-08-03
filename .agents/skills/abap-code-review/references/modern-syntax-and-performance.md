@@ -1,10 +1,23 @@
-# Modern Syntax & Performance
+## Release Compatibility Matrix
 
-## Modern Syntax
-- **Inline Declarations**: Use `DATA(...)` and `FIELD-SYMBOL(...)` to declare variables at the point of use.
-- **Constructor Expressions**: Use `VALUE`, `NEW`, `EXACT`, `REF`, `CONV`, `COND`, and `SWITCH` to reduce boilerplate code.
-- **Table Expressions**: Use `itab[ ... ]` instead of `READ TABLE`. Always catch `CX_SY_ITAB_LINE_NOT_FOUND` or use `VALUE #( itab[ ... ] OPTIONAL )`.
-- **String Templates**: Use `|...|` instead of `CONCATENATE`.
+Target system releases dictate allowed syntax. Flag incompatible syntax when reviewing for specific target releases:
+
+| Feature / Syntax | 7.40 SP08 | 7.50 | 7.51 | 7.55+ | ABAP Cloud |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Inline Declarations `DATA(...)` / `FIELD-SYMBOL(...)` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Constructor Expressions (`VALUE`, `NEW`, `CONV`, `COND`) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Table Expressions `itab[ ... ]` & `line_exists()` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Table Operators (`REDUCE`, `FILTER`, `BASE`) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Inline Declaration `FINAL(...)` | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Host Expressions `@( expr )` in OpenSQL | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Common Table Expressions (`WITH`) | ❌ | ❌ | ✅ | ✅ | ✅ |
+| CDS View Entities (`DEFINE VIEW ENTITY`) | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+## Advanced Table Operations & Refactoring
+- **CORRESPONDING MAPPING**: Prefer `CORRESPONDING #( src MAPPING target_field = src_field )` over manual field-by-field assignments.
+- **Table Reductions (REDUCE)**: Use `REDUCE` for aggregations, summations, and string concatenations over internal tables instead of explicit loop counters.
+- **Table Filtering (FILTER)**: Use `FILTER #( itab WHERE status = 'A' )` on sorted/hashed tables instead of looping to populate a secondary table.
+- **Group Loop Processing (GROUP BY)**: Replace legacy control break statements (`AT NEW`, `AT END OF`) with modern `LOOP AT itab INTO DATA(group) GROUP BY ( key = itab-key )`.
 
 ## Performance Optimization
 - **Golden Rules of OpenSQL**:

@@ -6,7 +6,7 @@ author: Kallol Chakraborty
 license: MIT
 metadata:
   hermes:
-    tags: [abap, code-review, clean-abap, performance, security, sap, cds, rap]
+    tags: [abap, code-review, clean-abap, performance, security, sap, cds, rap, abap-cloud]
     related_skills: [requesting-code-review]
 ---
 
@@ -14,7 +14,7 @@ metadata:
 
 ## Overview
 
-This skill encodes an enterprise-grade ABAP code review methodology. Use it to produce **production-quality code reviews** that enforce SAP's Clean ABAP standards, ABAP Test Cockpit (ATC) compliance, and strict performance/security rules.
+This skill encodes an enterprise-grade ABAP code review methodology. Use it to produce **production-quality code reviews** that enforce SAP's Clean ABAP standards, ABAP Cloud compliance, release compatibility (7.40+ to ABAP Cloud), ABAP Test Cockpit (ATC) compliance, and strict performance/security rules.
 
 **Core axiom**: *Production ABAP must be clean, performant, and secure. There is no compromise on architecture or safety.*
 

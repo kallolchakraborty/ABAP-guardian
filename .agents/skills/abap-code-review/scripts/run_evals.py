@@ -135,10 +135,10 @@ def suite_4():
     critical_concepts = [
         "authority-check", "for all entries", "clean abap", "select inside a loop", 
         "cds", "cl_abap_testdouble", "sql injection", "dependency injection",
-        "cx_", "cl_abap_dyn_prg", "dcl", "test-seam"
+        "cx_", "cl_abap_dyn_prg", "dcl", "test-seam", "abap cloud", "view entity", "group by"
     ]
     missing = [c for c in critical_concepts if c not in combined]
-    add(4, "4.1 All 12 Enterprise ABAP concepts covered", len(missing) == 0, f"Missing: {missing}" if missing else f"Covered all {len(critical_concepts)} concepts")
+    add(4, "4.1 All 15 Enterprise ABAP concepts covered", len(missing) == 0, f"Missing: {missing}" if missing else f"Covered all {len(critical_concepts)} concepts")
 
 # ==========================================
 def suite_5():

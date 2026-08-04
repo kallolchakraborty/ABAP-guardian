@@ -38,6 +38,7 @@ jobs:
       - name: Validate SKILL Structure & Behavioral Guardrails
         run: |
           python3 .agents/skills/abap-code-review/scripts/validate_skill.py
+          python3 skills/abap-code-review/scripts/validate_skill.py
 
       - name: Guard — Behavioral Guardrails section must not be deleted (PR only)
         if: github.event_name == 'pull_request'
@@ -78,3 +79,4 @@ jobs:
       - name: Execute 11-Suite Evaluation Harness
         run: |
           python3 .agents/skills/abap-code-review/scripts/run_evals.py
+          python3 skills/abap-code-review/scripts/run_evals.py

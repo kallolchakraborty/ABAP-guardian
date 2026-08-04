@@ -26,6 +26,7 @@ It equips AI agents with a rigid **4-Step Quality Gate Workflow**, explicit **Be
 - 🛑 **Strict Behavioral Guardrails**: Implements hard agent rules preventing step-skipping, hallucinated SAP APIs, un-scoped non-ABAP reviews, and incomplete output (mandatory Before/After refactoring blocks for `[CRITICAL]` issues).
 - 🏗️ **Modern SAP Frameworks**: Built-in support for Core Data Services (CDS Views/Entities) and RESTful Application Programming (RAP) Behavior Implementations.
 - 🧪 **Testing & Testability**: Mandates ABAP Unit (`FOR TESTING`) coverage, interface mocking via `cl_abap_testdouble`, Test Seams (`TEST-SEAM`), and OpenSQL test environments (`cl_osql_test_environment`).
+- 🔄 **Version Control & CI/CD**: Reviews `.abapgit.xml` serialization hygiene, transport-vs-git alignment, trunk-based branching, and abaplint/ATC pipeline gates.
 - 📊 **Automated 11-Suite Evaluation**: Includes an embedded Python testing suite (`scripts/run_evals.py`) to validate trigger recall, behavioral guardrails, anti-vagueness, reference integrity, domain coverage, and context budget efficiency.
 
 ---
@@ -67,7 +68,7 @@ Followed by mandatory **Before & After Refactoring Code Blocks** for any identif
 
 ## 🧪 Evaluation Harness (v3.0 Strict Enterprise Suite)
 
-The skill includes an upgraded, high-rigor test harness in `.agents/skills/abap-code-review/scripts/run_evals.py` featuring **29 automated assertions** across 11 evaluation suites.
+The skill includes an upgraded, high-rigor test harness in `skills/abap-code-review/scripts/run_evals.py` featuring **29 automated assertions** across 11 evaluation suites.
 
 | Suite | Focus Area | Description | Assertions |
 | :--- | :--- | :--- | :---: |
@@ -89,10 +90,10 @@ To execute the test suite from your terminal:
 
 ```bash
 # Validate structural metadata, links, and static guardrails
-python3 .agents/skills/abap-code-review/scripts/validate_skill.py
+python3 skills/abap-code-review/scripts/validate_skill.py
 
 # Run all 29 rigorous evaluation assertions
-python3 .agents/skills/abap-code-review/scripts/run_evals.py
+python3 skills/abap-code-review/scripts/run_evals.py
 ```
 
 **Expected Output (v3.0 Suite):**
@@ -113,23 +114,23 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 | ✅ PASS | Suite 4 | 4.1 All 15 Enterprise ABAP concepts covered | `Covered all 15 concepts` |
 | ✅ PASS | Suite 5 | 5.1 Anti-Vagueness (Zero weak/hedging words) | `Strictly imperative` |
 | ✅ PASS | Suite 5 | 5.2 High-assertiveness mandatory language used | `['must', 'mandatory', 'always']` |
-| ✅ PASS | Suite 6 | 6.1 All referenced MD files exist | `All 3 links valid` |
+| ✅ PASS | Suite 6 | 6.1 All referenced MD files exist | `All 4 links valid` |
 | ✅ PASS | Suite 6 | 6.2 Reference files non-trivial (>200 chars) | `All reference files rich` |
 | ✅ PASS | Suite 7 | 7.1 Refactoring examples directory present | `Files found: 1` |
 | ✅ PASS | Suite 7 | 7.2 Balanced [BAD] vs [GOOD] contrast pairs (≥5 pairs) | `7 [BAD], 7 [GOOD]` |
 | ✅ PASS | Suite 7 | 7.3 Authentic ABAP syntax tokens present in code blocks | `Syntax validated` |
 | ✅ PASS | Suite 8 | 8.1 Zero duplicate instructions in SKILL.md | `Clean instruction graph` |
 | ✅ PASS | Suite 9 | 9.1 Low cognitive load (No prose paragraphs >100 words) | `Long paragraphs: 0` |
-| ✅ PASS | Suite 9 | 9.2 Structured list formatting for scannability | `Found 33 bullet items` |
-| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<2,500 tokens) | `Tokens: ~1855` |
-| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~3271` |
+| ✅ PASS | Suite 9 | 9.2 Structured list formatting for scannability | `Found 38 bullet items` |
+| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<2,500 tokens) | `Tokens: ~1980` |
+| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~3827` |
 | ✅ PASS | Suite 11 | 11.1 '## Behavioral Guardrails' section present | `Section header found` |
 | ✅ PASS | Suite 11 | 11.2 ≥3 NEVER directives enforced | `Found 10 NEVER directive(s)` |
 | ✅ PASS | Suite 11 | 11.3 MUST NOT / MUST NEVER prohibitions present (≥2) | `Found 2 strong prohibition(s)` |
 | ✅ PASS | Suite 11 | 11.4 Output completeness gate (Before/After requirement) documented | `Before/After requirement found` |
 | ✅ PASS | Suite 11 | 11.5 Scope rejection instruction for non-ABAP code present | `Scope rejection found` |
 
-> **Final Evaluation Score**: `29/29` — **ALL 29 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 2.53 ms)*
+> **Final Evaluation Score**: `29/29` — **ALL 29 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 2.65 ms)*
 
 ---
 
@@ -137,19 +138,20 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 
 ```text
 ABAP Code Review Skill/
-├── .agents/
-│   └── skills/
-│       └── abap-code-review/
-│           ├── SKILL.md                          # Core agent instruction orchestrator & YAML metadata
-│           ├── references/
-│           │   ├── clean-abap-and-architecture.md# OO principles, Dependency Injection, RAP, CDS, and layer separation
-│           │   ├── modern-syntax-and-performance.md# OpenSQL optimization, constructor expressions, table expressions
-│           │   └── security-and-testing.md       # Authority checks, DCL, dynamic SQL safety, cl_abap_testdouble
-│           ├── examples/
-│           │   └── enterprise-refactoring.md     # Bad vs. Good refactoring code pairs (SQL injection, Authority checks, Subroutines)
-│           └── scripts/
-│               ├── validate_skill.py             # Structure, frontmatter, & reference link validator
-│               └── run_evals.py                  # Industry-grade 10-suite evaluation harness
+├── skills/
+│   └── abap-code-review/                         # Canonical Anthropic Skill entrypoint
+│       ├── SKILL.md                              # Core agent instruction orchestrator & YAML metadata
+│       ├── references/                           # Progressive disclosure reference manuals
+│       │   ├── clean-abap-and-architecture.md    # OO principles, Dependency Injection, RAP, CDS, and layer separation
+│       │   ├── modern-syntax-and-performance.md    # OpenSQL optimization, constructor expressions, table expressions
+│       │   ├── security-and-testing.md           # Authority checks, DCL, dynamic SQL safety, cl_abap_testdouble
+│       │   └── version-control-and-cicd.md       # abapGit serialization, transport-vs-git, branching, abaplint/ATC gates
+│       ├── examples/                             # Production refactoring patterns
+│       │   └── enterprise-refactoring.md         # Bad vs. Good refactoring code pairs (SQL injection, Authority checks, Subroutines)
+│       └── scripts/                              # Automated validation & evaluation harness
+│           ├── validate_skill.py                 # Structure, frontmatter, & reference link validator
+│           └── run_evals.py                      # High-rigor 11-suite evaluation harness
+├── .agents/skills/abap-code-review/              # Agentic IDE compatibility layer (symlinked to skills/)
 └── README.md                                     # Main documentation (this file)
 ```
 

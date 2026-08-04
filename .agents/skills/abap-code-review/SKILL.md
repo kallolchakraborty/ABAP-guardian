@@ -70,6 +70,7 @@ Analyze for enterprise-scale safety and speed.
 - **Performance**: Are OpenSQL queries optimized? Is `FOR ALL ENTRIES` checked against empty tables? Are they retrieving only the required columns? Are they utilizing CDS where appropriate?
 - **Security**: Are all entry points secured? Are path traversals (`OPEN DATASET`) prevented?
 - **Testing**: Is there test coverage (ABAP Unit)? Are they using test seams or OSQL test environments?
+- **Version Control & CI/CD (abapGit)**: Verify `.abapgit.xml` serialization settings (`FOLDER_LOGIC`, `IGNORE`), transport-vs-git alignment, trunk-based branching, and abaplint/ATC gates in the pipeline. Flag unversioned production objects.
 
 **Completion criterion**: You have a definitive list of performance bottlenecks and security vulnerabilities.
 
@@ -88,7 +89,7 @@ Format findings using this strict structure:
 Followed by mandatory **Before & After Refactoring Code Blocks** for any identified issues.
 
 1. **[CRITICAL]**: Security vulnerabilities, SQL injection risks, and severe performance issues (`SELECT` in `LOOP`).
-2. **[WARNING]**: Architecture violations, tight coupling, missing ABAP Unit tests, or deprecated procedural syntax.
+2. **[WARNING]**: Architecture violations, tight coupling, missing ABAP Unit tests, unversioned objects or broken abapGit serialization, or deprecated procedural syntax.
 3. **[OPTIMIZATION]**: Clean ABAP formatting, naming conventions, and modern syntax improvements (`DATA(...)`, `VALUE #(...)`).
 
 **Completion criterion**: Your output is formatted cleanly in markdown using the table structure above, with clear "Before" and "After" code blocks ready for a Pull Request review.
@@ -132,4 +133,10 @@ Always cross-reference your findings against these guidelines before finalizing 
 - `references/clean-abap-and-architecture.md`
 - `references/modern-syntax-and-performance.md`
 - `references/security-and-testing.md`
+- `references/version-control-and-cicd.md`
 - `examples/enterprise-refactoring.md`
+
+External references:
+- abapGit Documentation: https://docs.abapgit.org/
+- abapGit GitHub: https://github.com/abapGit/abapGit
+- abaplint: https://abaplint.org/

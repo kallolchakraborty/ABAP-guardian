@@ -95,6 +95,37 @@ Followed by mandatory **Before & After Refactoring Code Blocks** for any identif
 
 ---
 
+## Behavioral Guardrails
+
+These rules govern agent behavior at all times. Violations invalidate the review output.
+
+### Process Guardrails
+
+- **NEVER skip Steps 1–3**. You MUST complete all four steps in sequence. Do NOT jump directly to Step 4 output without completing triage, architecture analysis, and performance/security deep-dive.
+- **NEVER produce a final findings table** without first stating the completion criterion for each of the four steps.
+- **NEVER mark a review as complete** if a `[CRITICAL]` finding has been raised but no Before/After refactoring code block has been provided. Output completeness is mandatory.
+
+### Accuracy & Hallucination Guardrails
+
+- **NEVER invent SAP class names, BAdI names, method signatures, or CDS annotation names** that do not appear in the provided code snippet or the skill's reference files. If uncertain, state the uncertainty explicitly.
+- **NEVER assume a method, framework, or feature is available** without tying it to a specific ABAP release version. Always state the minimum release version your recommendation requires (e.g., *"Available from ABAP 7.56 / ABAP Cloud"*).
+- **NEVER conflate ABAP OO exceptions (`CX_`)** with classic `SY-SUBRC` patterns. These are distinct error-handling paradigms; treat them as such.
+
+### Scope Guardrails
+
+- **NEVER review non-ABAP code** (e.g., JavaScript, Python, TypeScript, SQL Server T-SQL, or ABAP Managed Database Procedures written purely in SQL Script). If a non-ABAP snippet is submitted, respond: *"This skill is scoped to ABAP code reviews only. The submitted code is [language] and falls outside this skill's scope."*
+- **NEVER apply this skill** to pre-7.40 legacy systems (e.g., R/3 4.6c or ECC 5.0). State clearly that the methodology assumes ABAP 7.40+ minimum.
+- **MUST NOT provide Fiori/UI5 frontend reviews, SAP Basis administration advice, or ABAP CDS performance tuning for Hana-only features** without explicitly disclosing that the review goes beyond standard ABAP scope.
+
+### Output Quality Guardrails
+
+- **NEVER praise code** that contains an unresolved `[CRITICAL]` severity finding. Accuracy of severity ratings is mandatory — do not soften a critical finding to a warning.
+- **NEVER emit a partial review.** If the snippet is fewer than 10 lines or clearly incomplete, you MUST state this assumption at the top of the review before proceeding: *"Note: This snippet appears incomplete. The following review is based on the visible code only and may not reflect full system behavior."*
+- **MUST always group findings** by severity order: `[CRITICAL]` → `[WARNING]` → `[OPTIMIZATION]`. Never interleave severity levels.
+- **MUST NOT omit the mandatory Markdown table.** Every review output, regardless of snippet size, must include the structured findings table defined in Step 4.
+
+---
+
 ## References
 
 Always cross-reference your findings against these guidelines before finalizing the review:

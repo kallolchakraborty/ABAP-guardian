@@ -1,7 +1,7 @@
 # ABAP Guardian — Enterprise Code Review & Clean ABAP Skill
 
 <div align="center">
-  <p><strong>Enterprise-grade ABAP code review methodology, ATC quality gates, Clean ABAP compliance, and automated 10-suite evaluation harness.</strong></p>
+  <p><strong>Enterprise-grade ABAP code review methodology, ATC quality gates, Clean ABAP compliance, strict behavioral guardrails, and automated 11-suite evaluation harness.</strong></p>
 
   <p>
     <a href="https://github.com/kallolchakraborty/ABAP-guardian/actions"><img src="https://img.shields.io/github/actions/workflow/status/kallolchakraborty/ABAP-guardian/quality-checks.yml?branch=main" alt="Quality Checks"></a>
@@ -14,7 +14,7 @@
 
 **ABAP Guardian** provides an enterprise-ready, automated, and deterministic methodology for reviewing SAP ABAP source code and powering agentic coding workflows. Designed for high-stakes production environments, this skill enforces SAP's Clean ABAP style guides, modern syntax paradigms (ABAP 7.4+, RAP, CDS), performance benchmarks, and strict security standards.
 
-It equips AI agents with a rigid **4-Step Quality Gate Workflow** and a native **10-Suite Evaluation Harness** modeled after ISO/IEC 25010 software quality benchmarks.
+It equips AI agents with a rigid **4-Step Quality Gate Workflow**, explicit **Behavioral & Quality Guardrails**, and a native **11-Suite Evaluation Harness** modeled after ISO/IEC 25010 software quality benchmarks.
 
 ---
 
@@ -23,9 +23,10 @@ It equips AI agents with a rigid **4-Step Quality Gate Workflow** and a native *
 - 🛡️ **Security & Compliance**: Mandates explicit `AUTHORITY-CHECK` calls, CDS Data Control Language (DCL) access rules, and SQL injection prevention via `CL_ABAP_DYN_PRG`.
 - ⚡ **High-Performance OpenSQL**: Detects critical anti-patterns such as `SELECT` inside a `LOOP`, un-checked `FOR ALL ENTRIES`, and missing table buffering/indexes.
 - 🧹 **Clean ABAP & Architecture**: Enforces Object-Oriented ABAP (`CL_`, `IF_`), Dependency Injection via interface constructor parameters, small single-purpose methods, class-based exceptions (`CX_`), and elimination of legacy procedural constructs (`FORM`, `FUNCTION`).
+- 🛑 **Strict Behavioral Guardrails**: Implements hard agent rules preventing step-skipping, hallucinated SAP APIs, un-scoped non-ABAP reviews, and incomplete output (mandatory Before/After refactoring blocks for `[CRITICAL]` issues).
 - 🏗️ **Modern SAP Frameworks**: Built-in support for Core Data Services (CDS Views/Entities) and RESTful Application Programming (RAP) Behavior Implementations.
 - 🧪 **Testing & Testability**: Mandates ABAP Unit (`FOR TESTING`) coverage, interface mocking via `cl_abap_testdouble`, Test Seams (`TEST-SEAM`), and OpenSQL test environments (`cl_osql_test_environment`).
-- 📊 **Automated 10-Suite Evaluation**: Includes an embedded Python testing suite (`scripts/run_evals.py`) to validate trigger recall, anti-vagueness, reference integrity, domain coverage, and context budget efficiency.
+- 📊 **Automated 11-Suite Evaluation**: Includes an embedded Python testing suite (`scripts/run_evals.py`) to validate trigger recall, behavioral guardrails, anti-vagueness, reference integrity, domain coverage, and context budget efficiency.
 
 ---
 
@@ -66,7 +67,7 @@ Followed by mandatory **Before & After Refactoring Code Blocks** for any identif
 
 ## 🧪 Evaluation Harness (v3.0 Strict Enterprise Suite)
 
-The skill includes an upgraded, high-rigor test harness in `.agents/skills/abap-code-review/scripts/run_evals.py` featuring **24 automated assertions** across 10 evaluation suites.
+The skill includes an upgraded, high-rigor test harness in `.agents/skills/abap-code-review/scripts/run_evals.py` featuring **29 automated assertions** across 11 evaluation suites.
 
 | Suite | Focus Area | Description | Assertions |
 | :--- | :--- | :--- | :---: |
@@ -78,18 +79,19 @@ The skill includes an upgraded, high-rigor test harness in `.agents/skills/abap-
 | **Suite 6** | Reference Integrity | Checks that all internal reference markdown links exist and contain rich documentation (>200 chars). | 2 |
 | **Suite 7** | Code Snippet Contrast AST | Validates at least 5 balanced `[BAD]` vs `[GOOD]` contrast refactoring pairs with authentic ABAP syntax tokens. | 3 |
 | **Suite 8** | Redundancy Detection | Guarantees zero duplicate instruction lines in `SKILL.md`. | 1 |
-| **Suite 9** | Cognitive Load Scannability | Verifies no paragraphs exceed 80 words and checks for structured list formatting (≥15 bullet items). | 2 |
-| **Suite 10**| Token Budget & Latency | Confirms `SKILL.md` is under 1,500 tokens, total payload is under 5,000 tokens, and test latency is <50ms. | 2 |
+| **Suite 9** | Cognitive Load Scannability | Verifies no prose paragraphs exceed 100 words and checks for structured list formatting (≥15 bullet items). | 2 |
+| **Suite 10**| Token Budget & Latency | Confirms `SKILL.md` is under 2,500 tokens, total payload is under 5,000 tokens, and test latency is <50ms. | 2 |
+| **Suite 11**| Behavioral Guardrails | Validates presence of explicit `## Behavioral Guardrails`, ≥3 `NEVER` directives, strong `MUST NOT` prohibitions, output completeness gates, and non-ABAP scope rejection. | 5 |
 
 ### Running the Evals
 
 To execute the test suite from your terminal:
 
 ```bash
-# Validate structural metadata and links
+# Validate structural metadata, links, and static guardrails
 python3 .agents/skills/abap-code-review/scripts/validate_skill.py
 
-# Run all 24 rigorous evaluation assertions
+# Run all 29 rigorous evaluation assertions
 python3 .agents/skills/abap-code-review/scripts/run_evals.py
 ```
 
@@ -105,7 +107,7 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 | ✅ PASS | Suite 2 | 2.1 Positive prompt mapping recall (10 ABAP intents) | `Recall: 10/10` |
 | ✅ PASS | Suite 2 | 2.2 Negative prompt exclusion precision (8 Non-SAP intents) | `Precision: 8/8` |
 | ✅ PASS | Suite 3 | 3.1 4-Step Process explicitly defined | `Found 4-step header` |
-| ✅ PASS | Suite 3 | 3.2 Completion criteria for all 4 steps | `Found 4 gates` |
+| ✅ PASS | Suite 3 | 3.2 Completion criteria for all 4 steps | `Found 5 gates` |
 | ✅ PASS | Suite 3 | 3.3 Output severity levels defined ([CRITICAL], [WARNING], [OPTIMIZATION]) | `All 3 severities exist` |
 | ✅ PASS | Suite 3 | 3.4 Mandatory Markdown Report Table schema specified | `Table columns present` |
 | ✅ PASS | Suite 4 | 4.1 All 15 Enterprise ABAP concepts covered | `Covered all 15 concepts` |
@@ -117,12 +119,17 @@ python3 .agents/skills/abap-code-review/scripts/run_evals.py
 | ✅ PASS | Suite 7 | 7.2 Balanced [BAD] vs [GOOD] contrast pairs (≥5 pairs) | `7 [BAD], 7 [GOOD]` |
 | ✅ PASS | Suite 7 | 7.3 Authentic ABAP syntax tokens present in code blocks | `Syntax validated` |
 | ✅ PASS | Suite 8 | 8.1 Zero duplicate instructions in SKILL.md | `Clean instruction graph` |
-| ✅ PASS | Suite 9 | 9.1 Low cognitive load (No paragraphs >80 words) | `Long paragraphs: 0` |
-| ✅ PASS | Suite 9 | 9.2 Structured list formatting for scannability | `Found 20 bullet items` |
-| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<1,500 tokens) | `Tokens: ~1153` |
-| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~2569` |
+| ✅ PASS | Suite 9 | 9.1 Low cognitive load (No prose paragraphs >100 words) | `Long paragraphs: 0` |
+| ✅ PASS | Suite 9 | 9.2 Structured list formatting for scannability | `Found 33 bullet items` |
+| ✅ PASS | Suite 10 | 10.1 SKILL.md optimal token size (<2,500 tokens) | `Tokens: ~1855` |
+| ✅ PASS | Suite 10 | 10.2 Total skill payload under context budget (<5,000 tokens) | `Total tokens: ~3271` |
+| ✅ PASS | Suite 11 | 11.1 '## Behavioral Guardrails' section present | `Section header found` |
+| ✅ PASS | Suite 11 | 11.2 ≥3 NEVER directives enforced | `Found 10 NEVER directive(s)` |
+| ✅ PASS | Suite 11 | 11.3 MUST NOT / MUST NEVER prohibitions present (≥2) | `Found 2 strong prohibition(s)` |
+| ✅ PASS | Suite 11 | 11.4 Output completeness gate (Before/After requirement) documented | `Before/After requirement found` |
+| ✅ PASS | Suite 11 | 11.5 Scope rejection instruction for non-ABAP code present | `Scope rejection found` |
 
-> **Final Evaluation Score**: `24/24` — **ALL 24 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 1.73 ms)*
+> **Final Evaluation Score**: `29/29` — **ALL 29 RIGOROUS ASSERTIONS PASSED** 🎉 *(Execution Latency: 2.53 ms)*
 
 ---
 

@@ -5,7 +5,7 @@ version: 1.0.0
 author: Kallol Chakraborty
 license: MIT
 metadata:
-  hermes:
+  anthropic:
     tags: [abap, code-review, clean-abap, performance, security, sap, cds, rap, abap-cloud]
     related_skills: [requesting-code-review]
 ---

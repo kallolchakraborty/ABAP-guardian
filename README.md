@@ -71,7 +71,7 @@ The skill includes an upgraded, high-rigor test harness in `.agents/skills/abap-
 
 | Suite | Focus Area | Description | Assertions |
 | :--- | :--- | :--- | :---: |
-| **Suite 1** | Frontmatter & Metadata | Validates YAML syntax, author attribution (`Kallol Chakraborty`), Hermes tags, and strict domain scope. | 5 |
+| **Suite 1** | Frontmatter & Metadata | Validates YAML syntax, author attribution (`Kallol Chakraborty`), Anthropic tags, and strict domain scope. | 5 |
 | **Suite 2** | Prompt Trigger Recall | Stress-tests 10 positive ABAP intent prompts vs. 8 negative non-SAP intent exclusions. | 2 |
 | **Suite 3** | Structural Integrity | Verifies 4-step process, completion gates, severity levels, and mandatory findings table columns. | 4 |
 | **Suite 4** | Content Coverage Matrix | Validates presence of all 15 enterprise ABAP concepts (`AUTHORITY-CHECK`, `FOR ALL ENTRIES`, `CL_ABAP_DYN_PRG`, `cl_abap_testdouble`, `SQL Injection`, `Dependency Injection`, `ABAP Cloud`, `CDS View Entity`, `GROUP BY`, `DCL`, etc.). | 1 |

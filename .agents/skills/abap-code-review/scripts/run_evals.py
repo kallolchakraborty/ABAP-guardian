@@ -65,10 +65,15 @@ def suite_1():
     author = fm.get("author", "")
     add(1, "1.3 Author is set to 'Kallol Chakraborty'", author == "Kallol Chakraborty", f"Author: '{author}'")
 
-    tags = fm.get("metadata",{}).get("hermes",{}).get("tags",[])
-    add(1, "1.4 Tags exist and include key SAP domains", all(t in tags for t in ["abap", "code-review", "clean-abap", "sap"]), f"Tags: {tags}")
-    
-    related = fm.get("metadata",{}).get("hermes",{}).get("related_skills",[])
+    # 1.4 Validate tags
+    meta = fm.get("metadata", {}).get("anthropic", {})
+    tags = meta.get("tags", [])
+    expected_tags = {"abap", "code-review", "clean-abap", "performance", "security", "sap", "cds", "rap", "abap-cloud"}
+    has_tags = expected_tags.issubset(set(tags))
+    add(1, "1.4 Tags exist and include key SAP domains", has_tags, f"Tags: {tags}")
+
+    # 1.5 Scope isolation check
+    related = meta.get("related_skills", [])
     add(1, "1.5 Scope isolation (No non-ABAP skills linked)", "system-architect" not in related and "python" not in related, f"Related: {related}")
 
 # ==========================================
